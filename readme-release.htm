@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hela - Blueberry Set</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; line-height: 1.55; max-width: 54rem; margin: 2rem auto; padding: 0 1.25rem; }
+h1 { line-height: 1.15; margin-bottom: .35rem; } h2 { margin-top: 1.7rem; }
+.byline { margin-top: 0; color: GrayText; }
+code, pre { font-family: Consolas, monospace; } pre { border: 1px solid GrayText; border-radius: .35rem; padding: 1rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; padding: .55rem .65rem; border-bottom: 1px solid GrayText; }
+th { font-weight: 600; } a, code, td { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>Hela - Blueberry Set</h1>
+<p class="byline">by eqagunn - v1.0.0 (2026-12-14)</p>
+<p>Manage the Blueberry wreath, necklace, backpack and fur pattern. The default configuration unlocks the set and leaves the Get Rewards button visible.</p>
+<h2 id="installation">Installation</h2>
+<ol type="1">
+<li>Close Hela and back up your entire save folder, including the local player profile and world saves.</li>
+<li>Install one <a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader">Ultimate ASI Loader</a> Win64 DLL beside <code>Hela-Win64-Shipping.exe</code> in <code>Hela\Binaries\Win64</code>. If a working loader is already installed, keep it.</li>
+<li>Copy <code>HelaBlueberrySet.asi</code> into <code>Hela\Binaries\Win64\plugins</code>. You can place <code>HelaBlueberrySet.ini</code> beside it. The plugin creates a missing INI on launch if the folder is writable and leaves an existing INI untouched.</li>
+<li>Start Hela and load a world in solo play. Outfit changes take effect when the game synchronizes the player profile.</li>
+</ol>
+<h3 id="loader-dlls">Loader DLLs</h3>
+<p>The reference executable imports five DLLs that Ultimate ASI Loader supports on Win64. Choose <strong>one</strong> of <code>version.dll</code>, <code>dsound.dll</code>, <code>dxgi.dll</code>, <code>winmm.dll</code> or <code>winhttp.dll</code>. This list is based on the executable's import table and the loader's <a href="https://github.com/ThirteenAG/Ultimate-ASI-Loader#description">Win64 support list</a>. Each variant still needs in-game validation.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Edit the INI while the game is closed. Use true/false or 1/0. Missing keys use these defaults.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HaveBlueberrySet</td>
+<td>true</td>
+<td>Adds missing pieces. <strong>False actively unequips and removes all four pieces</strong>, including pieces earned separately.</td>
+</tr>
+<tr class="even">
+<td>HideGetRewardsButton</td>
+<td>false</td>
+<td>Set to true to hide Get Rewards on the main menu. The startup subscription prompt remains under game control.</td>
+</tr>
+<tr class="odd">
+<td>LogFile</td>
+<td>false</td>
+<td>Set to true to write a fresh timestamped log beside the ASI each launch.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="unlocking">Unlocking</h3>
+<p>The plugin adds missing items to the local profile during gameplay synchronization. It leaves the current outfit unchanged. If the plugin adds any pieces, it requests the game's Blueberry notification once the introductory cave requirement is met. If you quit before then, the unlock can persist but the pending notification is lost. A complete set does not trigger a new request on the next launch.</p>
+<p>The plugin does not change subscription settings or write the original reward flags directly.</p>
+<h3 id="removing-the-set">Removing the set</h3>
+<p>Set <code>HaveBlueberrySet=false</code>, restart, load a world and save normally. The plugin removes matching entries from the local outfit and ownership list. It leaves other items and the guest outfit alone. Hela chooses the appearance of empty slots. The plugin also removes the mannequin display layer for the loaded world. Load and save each affected world to persist that change.</p>
+<p>The plugin prevents the identified gameplay grant from restoring the set during removal. Hela can grant it again after uninstalling if the original reward is active. Switching back to true unlocks the pieces again without restoring the previous outfit.</p>
+<h2 id="uninstallation">Uninstallation</h2>
+<p>Close Hela and remove the ASI, INI and optional log file. Profile and world changes already saved remain in place. Restore the backup for an exact rollback. To leave ownership alone, uninstall the ASI. Setting HaveBlueberrySet to false performs removal.</p>
+<h2 id="compatibility">Compatibility</h2>
+<p>Tested with Steam build 27034156 on Windows x64 in solo play. Multiplayer, split-screen and other builds are unverified. Close the game before removing the ASI. The executable on disk is unchanged.</p>
+<p>The plugin locates code by scanning for unique byte patterns. Missing or ambiguous required matches disable the affected group. Game updates can still change data layouts or behavior.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>Enable <code>LogFile</code> and inspect <code>HelaBlueberrySet.log</code> after launching. Check for <code>Gameplay hooks installed</code>. If the log is missing, verify the loader, plugin folder, filename and write permissions. A menu conflict can disable button hiding independently. If the log reports an incomplete rollback, close the game before loading a save and remove the ASI.</p>
+<h2 id="license">License</h2>
+<p>MIT. See LICENSE. No game files or ASI loader are included.</p>
+</body>
+</html>
